@@ -61,9 +61,13 @@ export async function POST(req: NextRequest) {
     strategy:    b.strategy,
   });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     const record = assertSupabaseSuccess(
-      await supabaseAdmin
+      await supabaseAdmin!
         .from("phantom_pricing_log")
         .insert({
           forecast_id:                    b.forecast_id                    as string,
@@ -88,3 +92,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to log pricing decision" }, { status: 500 });
   }
 }
+
+
+

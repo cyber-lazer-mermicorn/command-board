@@ -52,6 +52,10 @@ export async function GET(req: NextRequest) {
 
   addBreadcrumb("oracle", "Fetching forecasts", { from, to });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     let query = supabaseAdmin
       .from("oracle_forecasts")
@@ -103,9 +107,13 @@ export async function POST(req: NextRequest) {
     model_version: b.model_version,
   });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     const forecast = assertSupabaseSuccess(
-      await supabaseAdmin
+      await supabaseAdmin!
         .from("oracle_forecasts")
         .insert({
           period_starts_at:  b.period_starts_at  as string,
@@ -124,3 +132,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to insert forecast" }, { status: 500 });
   }
 }
+
+
+
+
+

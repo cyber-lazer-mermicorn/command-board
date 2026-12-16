@@ -59,9 +59,13 @@ export async function POST(req: NextRequest) {
     action:       b.action,
   });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     const event = assertSupabaseSuccess(
-      await supabaseAdmin
+      await supabaseAdmin!
         .from("sentinel_log")
         .insert({
           event_type:   b.event_type   as string,
@@ -129,7 +133,7 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const updated = assertSupabaseSuccess(
-      await supabaseAdmin
+      await supabaseAdmin!
         .from("sentinel_log")
         .update({
           resolved_at:     new Date().toISOString(),
@@ -150,3 +154,5 @@ export async function PATCH(req: NextRequest) {
     );
   }
 }
+
+
