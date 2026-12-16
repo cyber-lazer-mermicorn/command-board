@@ -6,6 +6,16 @@
 | **Last Updated** | 2026-10-04 |
 | **Phase** | Foundation + live panels |
 
+## Connections (metadata only — secrets live in the vault)
+
+| Service | Identifier | Status |
+|---------|-----------|--------|
+| GitHub | cyber-lazer-mermicorn (new account) | Ready |
+| Supabase | ypcdwpccfcwmnbbjlsuk (Mermicorn); lhffbarbrjmxdbdvlqnn (rental) | Schema ready |
+| Stytch | my-first-project-fhlq / test-qvvs | Test env |
+| Box | grknos7rzumie4vzug0f93d6l7nqs7gj | Ready |
+| Google OAuth | web client 172365864927-trbrnimaebq9ch5cgds9miccr8h4siir | Enabled |
+
 ## What is real
 
 | Area | Present |
