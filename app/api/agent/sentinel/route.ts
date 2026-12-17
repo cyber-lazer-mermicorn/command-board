@@ -59,6 +59,10 @@ export async function POST(req: NextRequest) {
     action:       b.action,
   });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     const event = assertSupabaseSuccess(
       await supabaseAdmin
@@ -127,6 +131,10 @@ export async function PATCH(req: NextRequest) {
     resolved_by: session.user.user_id,
   });
 
+  if (!supabaseAdmin) {
+    return NextResponse.json({ error: "Supabase admin not configured" }, { status: 500 });
+  }
+
   try {
     const updated = assertSupabaseSuccess(
       await supabaseAdmin
@@ -150,3 +158,5 @@ export async function PATCH(req: NextRequest) {
     );
   }
 }
+
+
