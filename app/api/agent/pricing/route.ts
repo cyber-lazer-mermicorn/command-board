@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const record = assertSupabaseSuccess(
-      await supabaseAdmin!
+      await supabaseAdmin
         .from("phantom_pricing_log")
         .insert({
           forecast_id:                    b.forecast_id                    as string,

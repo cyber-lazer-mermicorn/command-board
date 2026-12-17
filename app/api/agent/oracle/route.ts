@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const forecast = assertSupabaseSuccess(
-      await supabaseAdmin!
+      await supabaseAdmin
         .from("oracle_forecasts")
         .insert({
           period_starts_at:  b.period_starts_at  as string,
